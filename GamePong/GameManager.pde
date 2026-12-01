@@ -24,14 +24,19 @@ class GameManager{
     difficulty = level;
     score.reset();
     ball = new Ball();
-    player = new Paddle(30, height/2 - 45, 7);
+    player = new Paddle(30, height/2 - 45, 5);
     if (difficulty.equals("easy")) {
-      computer = new AI_Paddle(width - 45, height/2 - 45, 3);
+      computer = new AI_Paddle(width - 45, height/2 - 45, 3,15);
     }
     else{
-      computer = new AI_Paddle(width - 45, height/2 - 45, 6);
+      computer = new AI_Paddle(width - 45, height/2 - 45, 4,6);
     }
     gameState = "playing";
+    
+    //start background music only when game is being played, not in menu
+    if(!backgroundMusic.isPlaying()){
+     backgroundMusic.loop(); 
+    }
   }
 
   //updates the game while playing
@@ -39,8 +44,17 @@ class GameManager{
     if (gameState.equals("playing")) {
       ball.update();
       computer.update(ball.y);
-      ball.check_paddle_collision(player);
-      ball.check_paddle_collision(computer);
+      
+      //check if the ball hits either paddle
+      boolean hitPlayer = ball.check_paddle_collision(player);
+      boolean hitComputer = ball.check_paddle_collision(computer);      
+      
+      //play sound when the ball hits a paddle
+      if(hitPlayer || hitComputer){
+       hitSound.play(); 
+      }
+      
+      
       if (ball.passed_left_edge()){
         computerScores();
         ball.reset(); 
@@ -56,12 +70,14 @@ class GameManager{
   //adds a point to player
   void playerScores(){
     score.pointForPlayer();
+    scoreSound.play(); //sound affect when player scores
     checkWinner();
   }
 
   //adds a point to computer
   void computerScores(){
     score.pointForAI();
+    scoreSound.play(); //sound affect when AI score
     checkWinner();
   }
 
@@ -69,6 +85,7 @@ class GameManager{
   void checkWinner(){
     if (score.isGameOver()){
       gameState = "gameover" ;
+      backgroundMusic.stop(); //when the player or computer wins - stop music
     }
   }
 
@@ -80,6 +97,7 @@ class GameManager{
   //return to main menu
   void returnToMenu(){
     gameState = "menu";
+    backgroundMusic.stop();
   }
 
   //displays the current score

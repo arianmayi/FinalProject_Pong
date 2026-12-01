@@ -4,6 +4,11 @@
 //initializes the game and runs the main draw loop
 //handles keyboard and mouse input
 
+import processing.sound.*;
+SoundFile hitSound;
+SoundFile backgroundMusic;
+SoundFile scoreSound;
+
 GameManager game;
 GameMenu menu;
 boolean movingUp = false;
@@ -13,6 +18,13 @@ void setup(){
   size(800, 600);
   game = new GameManager();
   menu = new GameMenu();
+  
+  hitSound = new SoundFile(this, "sonar.mp3"); //paddle collision sound
+  backgroundMusic = new SoundFile(this, "background_music.mp3"); //background music for game
+  scoreSound = new SoundFile(this, "score.mp3"); //player score sound affect
+  
+  backgroundMusic.amp(0.04); //keep the background music low
+  scoreSound.amp(0.6); //score sound is loud enough to hear while playing
 }
 
 void draw(){
@@ -20,6 +32,13 @@ void draw(){
   //display the GUI
   if (game.gameState.equals("menu")){
     menu.display();
+    
+  //gameplay tip to beat the "AI"
+  fill(255,215,0);
+  textAlign(CENTER);
+  textSize(16);
+  text("TIP: Hit the ball near the top or bottom of your paddle", width/2, 535);
+  text("to change ball trajectory and outsmart the  AI!", width/2, 560);
   }
   else if(game.gameState.equals("playing")){
     //move the player paddle

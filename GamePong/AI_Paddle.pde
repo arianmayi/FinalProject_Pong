@@ -7,14 +7,31 @@
 
 class AI_Paddle extends Paddle{
  
-  //constructor
-  AI_Paddle(float x, float y, float speed){
-   super(x,y,speed);
+  //changes the way the AI paddle reacts towards the ball to make the game more fair
+  float targetY;
+  int reactionDelay;
+  int frameCounter;
 
+  //constructor
+  AI_Paddle(float x, float y, float speed, int reactionDelay){
+   super(x,y,speed);
+   
+   this.reactionDelay = reactionDelay;
+   this.frameCounter = 0;
+   this.targetY = y + paddle_Height/2;
   }
   
   //moves computer paddle toward the ball
   void update(float ballY){
+    
+   frameCounter++;
+   
+   //only look at the ball after the reaction delay
+   if(frameCounter >= reactionDelay){
+    targetY = ballY;
+    frameCounter = 0;
+   }
+   
    float paddle_center = y + paddle_Height/2; 
    
    if(ballY > paddle_center + 5){

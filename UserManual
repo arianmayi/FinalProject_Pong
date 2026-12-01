@@ -1,0 +1,61 @@
+# Pong – User Manual
+**CAP3032 Final Project**
+
+## 1. Game Overview
+
+Pong is a single-player arcade game in which the user competes against a computer-controlled opponent. The objective is to hit the ball past the opponent's paddle while preventing the ball from passing your own paddle. The first player to reach five points wins the game.
+
+## 2. Getting Started
+
+1. Download and extract the game files.
+2. Open `GamePong.pde` in Processing using Java Mode.
+3. Install the Processing Sound library if it is not already installed.
+4. Click the Run button in Processing.
+5. Select **Start** from the main menu.
+6. Select your desired difficulty to begin playing.
+
+## 3. Game Controls
+
+| Control | Action |
+|---|---|
+| W or Up Arrow | Move paddle up |
+| S or Down Arrow | Move paddle down |
+| M | Return to main menu |
+| R | Restart after a match ends |
+| Left Mouse Click | Select menu buttons |
+
+## 4. Difficulty Levels
+
+- **Easy:** The computer-controlled paddle moves slower, making it easier to score.
+- **Hard:** The computer-controlled paddle moves faster, making it more challenging to score.
+
+## 5. How to Play
+
+- The player controls the blue paddle on the left side of the screen.
+- The computer controls the red paddle on the right side.
+- Use the keyboard controls to move your paddle and return the ball.
+- The ball bounces off the top and bottom boundaries of the screen.
+- A point is awarded whenever the ball passes the opposing paddle and exits the screen.
+- After each point, the ball automatically resets to the center.
+- The current score is displayed at the top of the screen.
+
+## 6. Winning and Restarting
+
+The first player to reach five points wins. Once the match ends, the game displays the winner and final score.
+
+Press **R** to restart with the same difficulty or **M** to return to the main menu and select a different difficulty.
+
+## 7. Audio Features
+
+The game includes background music during gameplay, sound effects when the ball hits a paddle, and sound effects when a point is scored.
+
+## 8. Gameplay Tips
+
+- Hit the ball near the top or bottom of your paddle to change its trajectory.
+- Anticipate where the ball will travel after bouncing off a boundary.
+- Return toward the center of the screen between shots.
+- Start on Easy difficulty before progressing to Hard.
+
+## 9. Exiting the Game
+
+Press **M** to return to the main menu and select **Quit** to close the game.

@@ -20,8 +20,8 @@ class Ball{
    
    radius = 8;
    
-   speed_x = 5;
-   speed_y = 3;
+   speed_x = 7;
+   speed_y = 4;
  }
   
   //moves ball across screen
@@ -49,23 +49,40 @@ class Ball{
        
   }
   
-  void check_paddle_collision(Paddle paddle){
+  //handles how the ball reacts to the paddle
+  //we want to make sure the ball reacts to the part of the pattle
+  //ball should not predictable or have a pattern to follow ("unpredicatble movement")
+  boolean check_paddle_collision(Paddle paddle){
    boolean horizontal_collision = x + radius >= paddle.x && x - radius <= paddle.x + paddle.paddle_width;
    
    boolean vertical_collision = y + radius >= paddle.y && y - radius <= paddle.y + paddle.paddle_Height;
    
    if(horizontal_collision && vertical_collision){
+   
+   //get the center of the paddle
+   float paddle_center = paddle.y + paddle.paddle_Height/2;
+   
+   //calculate where the ball is hit relative to the center
+   float hit_position = (y - paddle_center) / (paddle.paddle_Height/2);     
      
-    //bounce away from the paddle
-    if(speed_x < 0){
-     x = paddle.x + paddle.paddle_width + radius;
-     speed_x = abs(speed_x);
+   //keep the hit position between -1 & 1
+   hit_position = constrain(hit_position,-1,1);
+   
+   //change the verticle direction based on the hit location on the paddle
+   speed_y = hit_position * 5;
+   
+   //bounce away from the paddle
+   if(speed_x < 0){
+      x = paddle.x + paddle.paddle_width + radius;
+      speed_x = abs(speed_x);
     }
     else{
-     x = paddle.x - radius;
-     speed_x = -abs(speed_x);
+       x = paddle.x - radius;
+       speed_x = -abs(speed_x);
     }
+    return true; //paddle with ball collision occured
    }
+   return false; //no collision occured
   }
   
   //returns true if the ball passes the left edge

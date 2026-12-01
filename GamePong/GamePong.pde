@@ -9,6 +9,8 @@ SoundFile hitSound;
 SoundFile backgroundMusic;
 SoundFile scoreSound;
 
+PImage gameBackground; //image while in game
+
 GameManager game;
 GameMenu menu;
 boolean movingUp = false;
@@ -17,6 +19,7 @@ boolean movingDown = false;
 void setup(){
   size(800, 600);
   game = new GameManager();
+  gameBackground = loadImage("backGround_Gameplay.png");
   menu = new GameMenu();
   
   hitSound = new SoundFile(this, "sonar.mp3"); //paddle collision sound
@@ -41,6 +44,8 @@ void draw(){
   text("to change ball trajectory and outsmart the  AI!", width/2, 560);
   }
   else if(game.gameState.equals("playing")){
+    image(gameBackground,0,0,width,height); //load game image
+    
     //move the player paddle
     if (movingUp){
       game.player.move(-1);
